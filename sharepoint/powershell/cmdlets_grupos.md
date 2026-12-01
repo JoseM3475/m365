@@ -16,5 +16,18 @@ Connect-SPOService `
 ## Conectarme al sitio DGSFP
 
 ```PowerShell
-Connect-PnPOnline -Url "https://contoso.sharepoint.com/sites/DGSFP" -Interactive
+Connect-PnPOnline -Url "https://zg7wc.sharepoint.com/sites/DGSFP" -Interactive
+```
+## Desconectar
+```PowerShell
+Disconnect-PnPOnline
+```
+## Comprobar conexion
+```PowerShell
+Get-PnPConnection
+```
+
+## Comprobar que estas conectado al sitio correcto. Notar que tienes que haberte conectado con una cuenta con el rol de Owner del sitio.
+```PowerShell
+Get-PnPWeb | Select Title, Url
 ```
