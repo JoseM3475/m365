@@ -21,6 +21,7 @@ Connect-PnPOnline -Url "https://zg7wc.sharepoint.com/sites/DGSFP" -Interactive
 ## Desconectar
 ```PowerShell
 Disconnect-PnPOnline
+Clear-TokenCache
 ```
 ## Comprobar conexion
 ```PowerShell
