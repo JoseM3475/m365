@@ -32,3 +32,12 @@ Get-PnPConnection
 ```PowerShell
 Get-PnPWeb | Select Title, Url
 ```
+## Ver usuarios en User Information List de la colección de sitios
+
+```Powershell
+Get-PnPUser | Select Title, Email, LoginName
+```
+
+## Ver usuarios en Grupo Microsoft 365
+
+
