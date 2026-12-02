@@ -38,6 +38,10 @@ Get-PnPWeb | Select Title, Url
 Get-PnPUser | Select Title, Email, LoginName
 ```
 
-## Ver usuarios en Grupo Microsoft 365
+## Ver los grupos del sitio
+
+```PowerShell
+Get-PnPGroup
+´´´
 
 
