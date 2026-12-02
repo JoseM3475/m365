@@ -43,6 +43,10 @@ Get-PnPUser | Select Title, Email, LoginName
 ```PowerShell
 Get-PnPGroup
 ```
+## Ver los miembors de cada grupo
+```PowerShell
+Get-PnPGroupMember -Group "Ojeadores2_prupur"
+```
 ## Ver los miembros de cada grupo
 ```PowerShell
 Get-PnPGroup | ForEach-Object {
@@ -53,7 +57,7 @@ Get-PnPGroup | ForEach-Object {
 ```
 
 ## Asignaciones de permisos del sitio
-
+```PowerShell
 $web = Get-PnPWeb -Includes RoleAssignments
 Get-PnPProperty -ClientObject $web -Property RoleAssignments
 
@@ -66,5 +70,6 @@ foreach ($ra in $web.RoleAssignments)
         Roles     = ($ra.RoleDefinitionBindings | Select-Object -ExpandProperty Name) -join ", "
     }
 }
+```
 
 
