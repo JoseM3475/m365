@@ -42,6 +42,29 @@ Get-PnPUser | Select Title, Email, LoginName
 
 ```PowerShell
 Get-PnPGroup
-´´´
+```
+## Ver los miembros de cada grupo
+```PowerShell
+Get-PnPGroup | ForEach-Object {
+    Write-Host "`nGrupo:" $_.Title -ForegroundColor Yellow
+    Get-PnPGroupMember -Group $_.Title |
+    Select Title, Email, LoginName
+}
+```
+
+## Asignaciones de permisos del sitio
+
+$web = Get-PnPWeb -Includes RoleAssignments
+Get-PnPProperty -ClientObject $web -Property RoleAssignments
+
+foreach ($ra in $web.RoleAssignments)
+{
+    Get-PnPProperty -ClientObject $ra -Property Member,RoleDefinitionBindings
+
+    [PSCustomObject]@{
+        Principal = $ra.Member.Title
+        Roles     = ($ra.RoleDefinitionBindings | Select-Object -ExpandProperty Name) -join ", "
+    }
+}
 
 
